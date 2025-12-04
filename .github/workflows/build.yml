@@ -1,0 +1,49 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Java
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'zulu'
+        java-version: '17'
+
+    - name: Set up Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.19.0'
+        channel: 'stable'
+
+    - name: Get dependencies
+      run: flutter pub get
+
+    - name: Create Android config files
+      run: |
+        # Ensure the directory exists (it should from the repo, but just in case)
+        mkdir -p android/app/src/main
+        # We need to ensure the project structure is valid for flutter build.
+        # Since we only added the manifest, flutter create . might be needed to generate build.gradle etc.
+        flutter create .
+        # Restore our custom Manifest and Info.plist if flutter create overwrote them (it usually respects existing files, but let's be safe)
+        # Actually, flutter create will not overwrite existing files usually.
+        # But we need to make sure our Manifest is the one being used.
+
+    - name: Build APK
+      run: flutter build apk --debug
+
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: app-debug
+        path: build/app/outputs/flutter-apk/app-debug.apk

@@ -1,64 +1,38 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'models/game_state.dart';
-import 'widgets/ludo_board.dart';
-import 'widgets/dice_widget.dart';
+import 'providers/app_state.dart';
+import 'screens/home_screen.dart';
+import 'services/background_service.dart';
 
-void main() {
-  runApp(const LudoApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Background Service
+  final backgroundService = BackgroundService();
+  await backgroundService.initialize();
+
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AppState()),
+      ],
+      child: const DriveWallpaperApp(),
+    ),
+  );
 }
 
-class LudoApp extends StatelessWidget {
-  const LudoApp({super.key});
+class DriveWallpaperApp extends StatelessWidget {
+  const DriveWallpaperApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => GameState(),
-      child: MaterialApp(
-        title: 'Flutter Ludo',
-        theme: ThemeData(
-          primarySwatch: Colors.blue,
-        ),
-        home: const GameScreen(),
+    return MaterialApp(
+      title: 'DriveWallpaper',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+        useMaterial3: true,
       ),
-    );
-  }
-}
-
-class GameScreen extends StatelessWidget {
-  const GameScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final gameState = context.watch<GameState>();
-
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Flutter Ludo'),
-      ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Text(
-              gameState.statusMessage,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-            ),
-          ),
-          Expanded(
-            child: Center(
-              child: AspectRatio(
-                aspectRatio: 1.0,
-                child: LudoBoard(),
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-          DiceWidget(),
-          const SizedBox(height: 20),
-        ],
-      ),
+      home: const HomeScreen(),
     );
   }
 }

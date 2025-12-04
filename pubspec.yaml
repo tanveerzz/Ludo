@@ -1,20 +1,35 @@
-name: ludo_game
-description: A new Flutter Ludo game project.
+name: drive_wallpaper
+description: A Flutter app that rotates wallpapers from Google Drive.
 publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: '>=3.2.0 <4.0.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  provider: ^6.0.0
+  provider: ^6.1.1
+  google_sign_in: ^6.1.6
+  googleapis: ^11.3.0
+  extension_google_sign_in_as_googleapis_auth: ^2.0.7
+  shared_preferences: ^2.2.2
+  workmanager: ^0.5.2
+  async_wallpaper: ^2.0.1
+  path_provider: ^2.1.2
+  http: ^1.2.0
+  cached_network_image: ^3.3.1
+  share_plus: ^7.2.2
+  image_gallery_saver: ^2.0.3
+  permission_handler: ^11.3.0
+  logger: ^2.0.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^2.0.0
+  flutter_lints: ^3.0.1
+  mockito: ^5.4.4
+  build_runner: ^2.4.8
 
 flutter:
   uses-material-design: true
